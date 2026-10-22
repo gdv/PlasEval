@@ -5,31 +5,30 @@ Tip: change the names to adapt this CONTRIBUTING
 
 Package name: plaseval
 Module name: plaseval
-Remote repository: REPO.git
+Remote repository: git@github.com:gdv/PlasEval.git
 
 -->
 **Table of content:**
 
-* [Contributing](#contributing)
-  * [Workspace](#workspace)
-    * [Initialize a new uv project](#initialize-a-new-uv-project)
-    * [Use an existing uv project (sync)](#use-an-existing-uv-project-sync)
-    * [VSCode users](#vscode-users)
-  * [Coding](#coding)
-    * [Linting, typing and format](#linting-typing-and-format)
-      * [Install](#install)
-      * [Usage](#usage)
-    * [Testing](#testing)
-      * [Install](#install-1)
-      * [Usage](#usage-1)
-    * [Utils](#utils)
-    * [Tags comments](#tags-comments)
-  * [Git workflow](#git-workflow)
-    * [Git conventions](#git-conventions)
-    * [Git tools](#git-tools)
-      * [Initialize the environment](#initialize-the-environment)
-      * [Develop a feature](#develop-a-feature)
-      * [Publish a release](#publish-a-release)
+* [Workspace](#workspace)
+  * [Initialize a new uv project](#initialize-a-new-uv-project)
+  * [Use an existing uv project (sync)](#use-an-existing-uv-project-sync)
+  * [VSCode users](#vscode-users)
+* [Coding](#coding)
+  * [Linting, typing and format](#linting-typing-and-format)
+    * [Install](#install)
+    * [Usage](#usage)
+  * [Testing](#testing)
+    * [Install](#install-1)
+    * [Usage](#usage-1)
+  * [Utils](#utils)
+  * [Tags comments](#tags-comments)
+* [Git workflow](#git-workflow)
+  * [Git conventions](#git-conventions)
+  * [Git tools](#git-tools)
+    * [Initialize the environment](#initialize-the-environment)
+    * [Develop a feature](#develop-a-feature)
+    * [Publish a release](#publish-a-release)
 
 ## Workspace
 
@@ -40,8 +39,8 @@ This project uses [uv] to manage Python packaging and environment.
 [uv] to manage Python packaging and environment.
 
 ```sh
-uv init --package --name plaseval plaseval-py
-cd plaseval-py
+uv init --package --name plaseval PlasEval
+cd PlasEval
 ```
 
 In `./pyproject.toml` the project scripts path has been adapted:
@@ -56,8 +55,8 @@ In `./pyproject.toml` the project scripts path has been adapted:
 ### Use an existing uv project (sync)
 
 ```sh
-git clone https://gitlab.com/vepain/plaseval.git
-cd plaseval
+git clone git@github.com:gdv/PlasEval.git
+cd PlasEval
 uv sync
 ```
 
