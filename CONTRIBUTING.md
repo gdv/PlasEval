@@ -43,15 +43,6 @@ uv init --package --name plaseval PlasEval
 cd PlasEval
 ```
 
-In `./pyproject.toml` the project scripts path has been adapted:
-
-```toml
-[project.scripts]
-  # Before:
-  # plaseval = "plaseval:main"
-  plaseval = "plaseval.__main__:main"
-```
-
 ### Use an existing uv project (sync)
 
 ```sh
