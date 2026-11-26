@@ -9,7 +9,7 @@ import pandas as pd
 if TYPE_CHECKING:
     from pathlib import Path
 
-BinMap = dict[str, list[str]]
+BinMap = dict[str, set[str]]
 ContigLengthMap = dict[str, int]
 
 
@@ -41,10 +41,11 @@ def read_bin_data(bins_file: Path, min_length: int) -> tuple[BinMap, ContigLengt
             continue
 
         ctg_len_map[contig] = length
+
         if plasmid not in bin_map:
-            bin_map[plasmid] = []
-        if contig not in set(bin_map[plasmid]):
-            bin_map[plasmid].append(contig)
+            bin_map[plasmid] = set()
+
+        bin_map[plasmid].add(contig)
 
     return bin_map, ctg_len_map
 
