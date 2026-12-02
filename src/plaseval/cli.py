@@ -134,7 +134,7 @@ def comp_cmd(
         Literal["set", "multiset"],
         typer.Option(
             "--set-prop",
-            help="Set property",
+            help="Consider bins either as sets or multisets",
             rich_help_panel=CLISection.PARAMETERS,
         ),
     ] = "multiset",
