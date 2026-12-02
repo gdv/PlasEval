@@ -17,6 +17,7 @@ def get_plasmid_details(
     filename: Path,
     side: CollectionRole,
     min_len: int,
+    set_prop: Literal["set", "multiset"],
 ) -> bidict:
     """Get plasmid details.
 
@@ -42,7 +43,7 @@ def get_plasmid_details(
     pls_ctg_df = pd.read_csv(filename, sep="\t")
 
     for row in pls_ctg_df.itertuples(index=False, name=None):
-        plasmid, contig, length = (
+        bin_id, contig, length = (
             f"{side}_{row[0]}",
             str(row[1]),
             int(row[2]),
@@ -54,15 +55,22 @@ def get_plasmid_details(
                     "L_copies": [],
                     "R_copies": [],
                 }
-            if plasmid not in plasmids_keys:
-                plasmids_keys[plasmid] = plasmid_idx
+            if bin_id not in plasmids_keys:
+                plasmids_keys[bin_id] = plasmid_idx
                 plasmids.append([])
                 plasmid_idx += 1
-            pls_index = plasmids_keys[plasmid]
-            plasmids[pls_index].append(contig)
-            contigs_dict[contig][f"{side}_copies"].append(
-                [contig, pls_index, len(plasmids[pls_index])],
-            )
+
+            pls_index = plasmids_keys[bin_id]
+
+            # REFACTOR factory pattern
+            if set_prop == "multiset" or (
+                set_prop == "set" and contig not in set(plasmids[pls_index])
+            ):
+                plasmids[pls_index].append(contig)
+
+                contigs_dict[contig][f"{side}_copies"].append(
+                    [contig, pls_index, len(plasmids[pls_index])],
+                )
     return plasmids_keys
 
 
@@ -73,6 +81,7 @@ def comp_mode(
     min_len: int,
     output_file: Path,
     log_file: Path,
+    set_prop: Literal["set", "multiset"],
 ):
     """Compute "comp" evaluation mode.
 
@@ -97,12 +106,14 @@ def comp_mode(
             pred_bins_tsv,
             "L",
             min_len,
+            set_prop,
         )
         pls_ids_dict["R"] = get_plasmid_details(
             contigs_dict,
             gt_bins_tsv,
             "R",
             min_len,
+            set_prop,
         )
         run_compare_plasmids(
             contigs_dict,

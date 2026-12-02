@@ -22,6 +22,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -->
 
 <!-- next-header -->
+## [Unreleased] - yyyy-mm-dd
+
+### Added
+
+* `comp` subcommand `--set-prop` option: preserve original results by setting the default to `multiset`.
+
+### Changed
+
+* Use a set instead of a list for bins `BinMap` (remove useless verification of duplicated contig in one bin)
+
 ## [2.0.0] - 2026-09-28
 
 ### Added

@@ -10,7 +10,7 @@ Two modes of PlasEval:
 
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import typer
 
@@ -130,7 +130,15 @@ def comp_cmd(
             rich_help_panel=CLISection.PARAMETERS,
         ),
     ] = DEFAULT_MIN_CONTIG_LENGTH,
+    set_prop: Annotated[
+        Literal["set", "multiset"],
+        typer.Option(
+            "--set-prop",
+            help="Set property",
+            rich_help_panel=CLISection.PARAMETERS,
+        ),
+    ] = "multiset",
 ) -> None:
     """Compute dissimilarity measure between two collections of plasmid bins."""
     init_logging(log_file)
-    comp_mode(pred_tsv, gt_tsv, alpha, min_len, out_file, log_file)
+    comp_mode(pred_tsv, gt_tsv, alpha, min_len, out_file, log_file, set_prop)

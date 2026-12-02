@@ -204,14 +204,15 @@ Finally the dissimilarity obtained as described above is *normalized* into a val
 
 ### Usage
 
-```bash
-plaseval comp --gt GROUNDTRUTH_BINS_TSV --pred PREDICTED_BINS_TSV --out OUT_FILE --log LOG_FILE [--min-len LEN_THRESHOLD --alpha ALPHA]
+```sh
+plaseval comp --gt GROUNDTRUTH_BINS_TSV --pred PREDICTED_BINS_TSV --out OUT_FILE --log LOG_FILE [--min-len LEN_THRESHOLD --alpha ALPHA] [--set-prop {multiset,set}]
 ```
 
 ### Options
 
 * `--min-len` (default: `0`): minimum length of a contig to be considered in the evaluation.
 * `--alpha` (default: `0.5`): $\alpha$ parameter.
+* `--set-prop` (default: `multiset`): set property to use for the comparison. In the PlasEval article, the procedure is described for `set`. However, the dissimilarity measure can be computed for `multiset` as well. Multiset means we consider a bin to potentially have multiple copies of a contig.
 
 ### Output
 

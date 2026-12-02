@@ -1,6 +1,19 @@
 {
   "[markdown]": {
-    "editor.formatOnSave": true
+    "diffEditor.ignoreTrimWhitespace": true,
+    "editor.defaultFormatter": "Jota0222.multi-formatter",
+    "editor.formatOnSave": true,
+    "editor.quickSuggestions": {
+      "comments": "on",
+      "other": "on",
+      "strings": "on"
+    },
+    "editor.tabSize": 2,
+    "editor.wordWrap": "off",
+    "multiFormatter.formatterList": [
+      "DavidAnson.vscode-markdownlint",
+      "yzhang.markdown-all-in-one"
+    ]
   },
   "[python]": {
     "editor.codeActionsOnSave": {
